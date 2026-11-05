@@ -1,0 +1,7 @@
+{
+  "css.lint.unknownProperties": "ignore",
+  "css.lint.unknownVendorSpecificProperties": "ignore",
+  "css.lint.vendorPrefix": "ignore",
+  "javascript.validate.enable": true
+}
+
