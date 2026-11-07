@@ -1,12 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Happy Diwali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Cinzel:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+  <!-- Background Festive Audio (Autoplays on entry, pauses when minimized) -->
+  <audio id="bgMusic" preload="auto" loop playsinline>
+    <source src="assets/audio.mp3" type="audio/mp3">
+    <source src="audio.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Floating Luxury Music Toggle Button -->
+  <button id="musicToggleBtn" class="festive-music-btn" aria-label="Toggle festive music" title="Toggle Music">
+    <span class="music-wave-bar bar-1"></span>
+    <span class="music-wave-bar bar-2"></span>
+    <span class="music-wave-bar bar-3"></span>
+    <svg class="music-muted-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="1" y1="1" x2="23" y2="23"></line>
+      <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4m0 0l4 2.5M9 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path>
+    </svg>
+  </button>
 
   <!-- Fullscreen Multi-Section Snap Container -->
   <main class="story-container" id="storyContainer">
@@ -14,6 +38,54 @@
     <section class="story-section" data-index="0" id="section-1">
       <div class="canvas-stage">
         <canvas id="c1" class="story-canvas">Happy Diwali</canvas>
+        <div class="festive-typography-overlay">
+          <div class="festive-title-group">
+            <div class="festive-lead-with-rays">
+              <span class="festive-ray left" aria-hidden="true">
+                <svg viewBox="0 0 20 16" width="18" height="14" fill="none">
+                  <path d="M18 14 L2 4" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M18 9 L6 2" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M19 4 L11 1" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="festive-serif-lead">Happy</span>
+              <span class="festive-ray right" aria-hidden="true">
+                <svg viewBox="0 0 20 16" width="18" height="14" fill="none">
+                  <path d="M2 14 L18 4" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M2 9 L14 2" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M1 4 L9 1" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <h2 class="festive-script-title">Diwali</h2>
+            <div class="festive-title-diya" aria-hidden="true">
+              <svg viewBox="0 0 28 18" width="22" height="14" fill="none">
+                <path d="M14 1 C14 1 11 5 11 8 C11 10 12.3 11.5 14 11.5 C15.7 11.5 17 10 17 8 C17 5 14 1 14 1 Z" fill="#ffe28a"/>
+                <circle cx="14" cy="8" r="1.5" fill="#ff7a18"/>
+                <path d="M5 10 C5 10 7 16 14 16 C21 16 23 10 23 10 C21 12 18 13.5 14 13.5 C10 13.5 7 12 5 10 Z" fill="#f0be52"/>
+              </svg>
+            </div>
+          </div>
+          <div class="festive-quote-group">
+            <p class="festive-quote-text">
+              Let the lights shine brighter,<br>
+              the smiles grow bigger,<br>
+              and happiness fill every little corner.
+            </p>
+            <div class="festive-divider" aria-hidden="true">
+              <span class="festive-div-line"></span>
+              <span class="festive-div-dot"></span>
+              <svg class="festive-div-lotus" viewBox="0 0 32 18" width="22" height="13" fill="none">
+                <path d="M16 1 C16 1 12 6 12 11 C12 14.5 17 16 17 C17.5 17 20 14.5 20 11 C20 6 16 1 16 1 Z" fill="#ffe28a"/>
+                <path d="M16 17 C12.5 16 7 13.5 6.5 9.5 C6 6.5 9.5 4 11.5 5 C13 6 14.5 10 16 17 Z" fill="#f0be52"/>
+                <path d="M16 17 C19.5 16 25 13.5 25.5 9.5 C26 6.5 22.5 4 20.5 5 C19 6 17.5 10 16 17 Z" fill="#f0be52"/>
+                <circle cx="16" cy="17" r="1.5" fill="#ffe28a"/>
+              </svg>
+              <span class="festive-div-dot"></span>
+              <span class="festive-div-line"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -21,6 +93,56 @@
     <section class="story-section" data-index="1" id="section-2">
       <div class="canvas-stage">
         <canvas id="c2" class="story-canvas">The Festival of Lights</canvas>
+        <div class="festive-typography-overlay">
+          <div class="festive-title-group">
+            <div class="sec2-title-wrapper">
+              <span class="festive-ray left" aria-hidden="true">
+                <svg viewBox="0 0 20 16" width="13" height="10" fill="none">
+                  <path d="M18 14 L2 4" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M18 9 L6 2" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M19 4 L11 1" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h2 class="festive-script-title">
+                <span class="sec2-script-l1">The Festival</span>
+                <span class="sec2-script-l2">of Lights</span>
+              </h2>
+              <span class="festive-ray right" aria-hidden="true">
+                <svg viewBox="0 0 20 16" width="13" height="10" fill="none">
+                  <path d="M2 14 L18 4" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M2 9 L14 2" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M1 4 L9 1" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="festive-title-diya" aria-hidden="true">
+              <svg viewBox="0 0 28 18" width="18" height="11" fill="none">
+                <path d="M14 1 C14 1 11 5 11 8 C11 10 12.3 11.5 14 11.5 C15.7 11.5 17 10 17 8 C17 5 14 1 14 1 Z" fill="#ffe28a"/>
+                <circle cx="14" cy="8" r="1.5" fill="#ff7a18"/>
+                <path d="M5 10 C5 10 7 16 14 16 C21 16 23 10 23 10 C21 12 18 13.5 14 13.5 C10 13.5 7 12 5 10 Z" fill="#f0be52"/>
+              </svg>
+            </div>
+          </div>
+          <div class="festive-quote-group">
+            <p class="festive-quote-text">
+              A celebration of lights, love<br>
+              and new beginnings. May every diya<br>
+              bring a little more joy into your life.
+            </p>
+            <div class="festive-divider" aria-hidden="true">
+              <span class="festive-div-line"></span>
+              <span class="festive-div-dot"></span>
+              <svg class="festive-div-lotus" viewBox="0 0 32 18" width="18" height="11" fill="none">
+                <path d="M16 1 C16 1 12 6 12 11 C12 14.5 17 16 17 C17.5 17 20 14.5 20 11 C20 6 16 1 16 1 Z" fill="#ffe28a"/>
+                <path d="M16 17 C12.5 16 7 13.5 6.5 9.5 C6 6.5 9.5 4 11.5 5 C13 6 14.5 10 16 17 Z" fill="#f0be52"/>
+                <path d="M16 17 C19.5 16 25 13.5 25.5 9.5 C26 6.5 22.5 4 20.5 5 C19 6 17.5 10 16 17 Z" fill="#f0be52"/>
+                <circle cx="16" cy="17" r="1.5" fill="#ffe28a"/>
+              </svg>
+              <span class="festive-div-dot"></span>
+              <span class="festive-div-line"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -28,6 +150,52 @@
     <section class="story-section" data-index="2" id="section-3">
       <div class="canvas-stage">
         <canvas id="c3" class="story-canvas">The Magic of Togetherness</canvas>
+        <div class="festive-typography-overlay">
+          <div class="festive-title-group">
+            <div class="festive-lead-with-rays">
+              <span class="festive-ray left" aria-hidden="true">
+                <svg viewBox="0 0 20 16" width="18" height="14" fill="none">
+                  <path d="M18 14 L2 4" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M18 9 L6 2" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M19 4 L11 1" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="festive-serif-lead">The Magic of</span>
+              <span class="festive-ray right" aria-hidden="true">
+                <svg viewBox="0 0 20 16" width="18" height="14" fill="none">
+                  <path d="M2 14 L18 4" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M2 9 L14 2" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M1 4 L9 1" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <h2 class="festive-script-title">Togetherness</h2>
+            <div class="festive-title-diya" aria-hidden="true">
+              <svg viewBox="0 0 28 18" width="22" height="14" fill="none">
+                <path d="M14 1 C14 1 11 5 11 8 C11 10 12.3 11.5 14 11.5 C15.7 11.5 17 10 17 8 C17 5 14 1 14 1 Z" fill="#ffe28a"/>
+                <circle cx="14" cy="8" r="1.5" fill="#ff7a18"/>
+                <path d="M5 10 C5 10 7 16 14 16 C21 16 23 10 23 10 C21 12 18 13.5 14 13.5 C10 13.5 7 12 5 10 Z" fill="#f0be52"/>
+              </svg>
+            </div>
+          </div>
+          <div class="festive-quote-group">
+            <p class="festive-quote-text">
+              Because every celebration feels special when shared<br>with the people who make life beautiful.
+            </p>
+            <div class="festive-divider" aria-hidden="true">
+              <span class="festive-div-line"></span>
+              <span class="festive-div-dot"></span>
+              <svg class="festive-div-lotus" viewBox="0 0 32 18" width="22" height="13" fill="none">
+                <path d="M16 1 C16 1 12 6 12 11 C12 14.5 17 16 17 C17.5 17 20 14.5 20 11 C20 6 16 1 16 1 Z" fill="#ffe28a"/>
+                <path d="M16 17 C12.5 16 7 13.5 6.5 9.5 C6 6.5 9.5 4 11.5 5 C13 6 14.5 10 16 17 Z" fill="#f0be52"/>
+                <path d="M16 17 C19.5 16 25 13.5 25.5 9.5 C26 6.5 22.5 4 20.5 5 C19 6 17.5 10 16 17 Z" fill="#f0be52"/>
+                <circle cx="16" cy="17" r="1.5" fill="#ffe28a"/>
+              </svg>
+              <span class="festive-div-dot"></span>
+              <span class="festive-div-line"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -35,6 +203,54 @@
     <section class="story-section" data-index="3" id="section-4">
       <div class="canvas-stage">
         <canvas id="c4" class="story-canvas">A Night of a Thousand Lights</canvas>
+        <div class="festive-typography-overlay">
+          <div class="festive-title-group">
+            <div class="festive-lead-with-rays">
+              <span class="festive-ray left" aria-hidden="true">
+                <svg viewBox="0 0 20 16" width="18" height="14" fill="none">
+                  <path d="M18 14 L2 4" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M18 9 L6 2" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M19 4 L11 1" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="festive-serif-lead">A Night of a</span>
+              <span class="festive-ray right" aria-hidden="true">
+                <svg viewBox="0 0 20 16" width="18" height="14" fill="none">
+                  <path d="M2 14 L18 4" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M2 9 L14 2" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M1 4 L9 1" stroke="#ffe599" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <h2 class="festive-script-title">Thousand Lights</h2>
+            <div class="festive-title-diya" aria-hidden="true">
+              <svg viewBox="0 0 28 18" width="22" height="14" fill="none">
+                <path d="M14 1 C14 1 11 5 11 8 C11 10 12.3 11.5 14 11.5 C15.7 11.5 17 10 17 8 C17 5 14 1 14 1 Z" fill="#ffe28a"/>
+                <circle cx="14" cy="8" r="1.5" fill="#ff7a18"/>
+                <path d="M5 10 C5 10 7 16 14 16 C21 16 23 10 23 10 C21 12 18 13.5 14 13.5 C10 13.5 7 12 5 10 Z" fill="#f0be52"/>
+              </svg>
+            </div>
+          </div>
+          <div class="festive-quote-group">
+            <p class="festive-quote-text">
+              May the night glow with endless sparkle,<br>
+              warm moments and memories<br>
+              that last forever.
+            </p>
+            <div class="festive-divider" aria-hidden="true">
+              <span class="festive-div-line"></span>
+              <span class="festive-div-dot"></span>
+              <svg class="festive-div-lotus" viewBox="0 0 32 18" width="22" height="13" fill="none">
+                <path d="M16 1 C16 1 12 6 12 11 C12 14.5 17 16 17 C17.5 17 20 14.5 20 11 C20 6 16 1 16 1 Z" fill="#ffe28a"/>
+                <path d="M16 17 C12.5 16 7 13.5 6.5 9.5 C6 6.5 9.5 4 11.5 5 C13 6 14.5 10 16 17 Z" fill="#f0be52"/>
+                <path d="M16 17 C19.5 16 25 13.5 25.5 9.5 C26 6.5 22.5 4 20.5 5 C19 6 17.5 10 16 17 Z" fill="#f0be52"/>
+                <circle cx="16" cy="17" r="1.5" fill="#ffe28a"/>
+              </svg>
+              <span class="festive-div-dot"></span>
+              <span class="festive-div-line"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -42,18 +258,76 @@
     <section class="story-section" data-index="4" id="section-5">
       <div class="canvas-stage">
         <canvas id="c5" class="story-canvas">May your Diwali Twinkle</canvas>
+        <div class="section5-quote-content">
+          <p class="sec5-serif-text">
+            May your Diwali sparkle with<br>
+            endless joy, beautiful memories,<br>
+            and little moments that make you
+          </p>
+          <div class="sec5-script-container">
+            <span class="sec5-wing left" aria-hidden="true">
+              <svg viewBox="0 0 26 14" width="20" height="11" fill="none">
+                <path d="M2 4 C10 2 18 2 24 3.5" stroke="#ffe599" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M5 10 C12 8 18 8 23 9.5" stroke="#ffe599" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="sec5-script-word">smile</span>
+            <span class="sec5-wing right" aria-hidden="true">
+              <svg viewBox="0 0 26 14" width="20" height="11" fill="none">
+                <path d="M2 3.5 C8 2 16 2 24 4" stroke="#ffe599" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M3 9.5 C9 8 15 8 22 10" stroke="#ffe599" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="quote-sparkle">✨</span>
+          </div>
+          <div class="sec5-lotus-divider" aria-hidden="true">
+            <span class="sec5-div-line"></span>
+            <span class="sec5-div-dot"></span>
+            <svg class="sec5-div-lotus" viewBox="0 0 32 18" width="24" height="14" fill="none">
+              <path d="M16 1 C16 1 12 6 12 11 C12 14.5 14.5 17 16 17 C17.5 17 20 14.5 20 11 C20 6 16 1 16 1 Z"
+                fill="#ffe28a" />
+              <path d="M16 17 C12.5 16 7 13.5 6.5 9.5 C6 6.5 9.5 4 11.5 5 C13 6 14.5 10 16 17 Z" fill="#f0be52" />
+              <path d="M16 17 C19.5 16 25 13.5 25.5 9.5 C26 6.5 22.5 4 20.5 5 C19 6 17.5 10 16 17 Z" fill="#f0be52" />
+              <circle cx="16" cy="17" r="1.5" fill="#ffe28a" />
+            </svg>
+            <span class="sec5-div-dot"></span>
+            <span class="sec5-div-line"></span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Section 6: Kanverse Outro (with clickable kanverse.live button) -->
+    <!-- Section 6: Kanverse Outro (with luxury typography & website button) -->
     <section class="story-section" data-index="5" id="section-6">
       <div class="canvas-stage">
         <canvas id="c6" class="story-canvas">Kanverse</canvas>
-        <a href="https://kanverse.live" target="_blank" rel="noopener noreferrer" class="kanverse-link" id="kanverseBtn" aria-label="Visit Kanverse.live" title="Visit Kanverse.live"></a>
+        <div class="section6-luxury-content">
+          <span class="luxury-eyebrow">✦ &nbsp; K A N V E R S E &nbsp; ✦</span>
+          <h2 class="luxury-title">Not just a link.</h2>
+          <p class="luxury-subtitle">It&rsquo;s your little corner of the internet.</p>
+          <div class="luxury-cta">
+            <span class="luxury-cta-line"></span>
+            <span class="luxury-cta-text">Build yours today</span>
+            <span class="luxury-cta-line"></span>
+          </div>
+          <a href="https://kanverse.live" target="_blank" rel="noopener noreferrer" class="luxury-button"
+            id="kanverseBtn" aria-label="Visit Kanverse.live">
+            <span class="luxury-btn-shine"></span>
+            <span class="luxury-btn-text">kanverse.live</span>
+            <span class="luxury-btn-icon">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <script src="script.js"></script>
 </body>
+
 </html>

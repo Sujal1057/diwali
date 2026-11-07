@@ -14,7 +14,8 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   height: 100%;
   background: var(--bg);
@@ -91,4 +92,794 @@ html, body {
 .kanverse-link:active {
   transform: scale(0.96);
   background: rgba(255, 235, 59, 0.2);
+}
+
+/* ==========================================================================
+   FESTIVE BACKGROUND MUSIC TOGGLE BUTTON
+   ========================================================================== */
+.festive-music-btn {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(18, 5, 28, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 215, 120, 0.45);
+  color: #ffd770;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.6),
+    0 0 16px rgba(255, 215, 100, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  touch-action: manipulation;
+  outline: none;
+}
+
+.festive-music-btn:hover {
+  transform: scale(1.08);
+  border-color: rgba(255, 235, 160, 0.85);
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.7),
+    0 0 24px rgba(255, 215, 100, 0.45);
+}
+
+.festive-music-btn:active {
+  transform: scale(0.95);
+}
+
+/* Animated Soundwave bars when playing */
+.music-wave-bar {
+  display: inline-block;
+  width: 2.5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fff7de 0%, #ffd770 100%);
+  box-shadow: 0 0 6px rgba(255, 215, 0, 0.6);
+  height: 4px;
+  transition: height 0.2s ease;
+}
+
+.festive-music-btn.playing .music-wave-bar {
+  animation: soundWaveAnim 1.2s ease-in-out infinite alternate;
+}
+
+.festive-music-btn.playing .bar-1 {
+  height: 14px;
+  animation-delay: 0s;
+}
+
+.festive-music-btn.playing .bar-2 {
+  height: 18px;
+  animation-delay: 0.25s;
+}
+
+.festive-music-btn.playing .bar-3 {
+  height: 11px;
+  animation-delay: 0.5s;
+}
+
+@keyframes soundWaveAnim {
+  0% {
+    height: 5px;
+  }
+  50% {
+    height: 18px;
+  }
+  100% {
+    height: 9px;
+  }
+}
+
+/* Muted icon when paused */
+.music-muted-icon {
+  display: block;
+  width: 17px;
+  height: 17px;
+  stroke: #ffd770;
+  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.4));
+}
+
+.festive-music-btn.playing .music-muted-icon {
+  display: none;
+}
+
+.festive-music-btn.playing .music-wave-bar {
+  display: inline-block;
+}
+
+.festive-music-btn:not(.playing) .music-wave-bar {
+  display: none;
+}
+
+/* ==========================================================================
+   CONSISTENT FESTIVE STORY TYPOGRAPHY (SECTIONS 1, 2, 3, 4)
+   Matching Reference Photos (bg2_backup, bg3_backup)
+   ========================================================================== */
+.festive-typography-overlay {
+  position: absolute;
+  top: 10.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 440px;
+  text-align: center;
+  z-index: 30;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.festive-title-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.festive-lead-with-rays {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.festive-serif-lead {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(16px, 2.2vh, 21px);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: #fff8eb;
+  text-shadow:
+    0 2px 8px rgba(18, 4, 28, 0.95),
+    0 0 18px rgba(255, 215, 120, 0.35);
+}
+
+.festive-ray {
+  display: inline-flex;
+  align-items: center;
+  filter: drop-shadow(0 1px 4px rgba(18, 4, 28, 0.9));
+  opacity: 0.92;
+}
+
+.festive-script-title {
+  font-family: 'Great Vibes', 'Alex Brush', cursive;
+  font-size: clamp(38px, 5.2vh, 52px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #fff7e4;
+  text-shadow:
+    0 2px 10px rgba(18, 4, 28, 0.95),
+    0 0 26px rgba(255, 225, 130, 0.45);
+  margin: -2px 0 0 0;
+  padding: 0 4px;
+}
+
+.festive-title-diya {
+  margin-top: -2px;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 2px 6px rgba(18, 4, 28, 0.9)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.45));
+}
+
+.festive-quote-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.festive-quote-text {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(14px, 1.95vh, 17.5px);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.42;
+  letter-spacing: 0.015em;
+  color: #fff9ee;
+  text-shadow:
+    0 2px 8px rgba(18, 4, 28, 0.95),
+    0 0 16px rgba(255, 215, 120, 0.35);
+  margin: 0;
+  text-wrap: balance;
+  max-width: 380px;
+}
+
+.festive-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  width: 100%;
+  max-width: 200px;
+}
+
+.festive-div-line {
+  flex: 1;
+  height: 1.2px;
+  background: linear-gradient(90deg, transparent, rgba(250, 215, 125, 0.75), transparent);
+}
+
+.festive-div-dot {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: #ffe599;
+  box-shadow: 0 0 6px rgba(255, 220, 100, 0.8);
+}
+
+.festive-div-lotus {
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
+  flex-shrink: 0;
+}
+
+/* Section 1 Specific Typography Refinements */
+#section-1 .festive-typography-overlay {
+  top: 14%;
+}
+
+#section-1 .festive-script-title {
+  font-size: clamp(48px, 6.8vh, 66px);
+  line-height: 1.02;
+  margin: 0 0 2px 0;
+}
+
+#section-1 .festive-serif-lead {
+  font-size: clamp(17px, 2.4vh, 22px);
+}
+
+/* Section 2 Specific Typography (Delicate Compact Right-Top Layout matching bg2_backup) */
+#section-2 .festive-typography-overlay {
+  top: 10.5%;
+  left: auto;
+  right: 4%;
+  transform: none;
+  width: 52%;
+  max-width: 220px;
+}
+
+#section-2 .festive-title-group {
+  margin-bottom: 2px;
+}
+
+#section-2 .sec2-title-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+#section-2 .festive-ray svg {
+  width: 13px;
+  height: 10px;
+}
+
+#section-2 .festive-script-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(20px, 2.7vh, 26px);
+  line-height: 1.05;
+  margin: 0;
+}
+
+#section-2 .sec2-script-l1,
+#section-2 .sec2-script-l2 {
+  display: block;
+  white-space: nowrap;
+}
+
+#section-2 .festive-title-diya {
+  margin-top: -2px;
+  margin-bottom: 3px;
+}
+
+#section-2 .festive-title-diya svg {
+  width: 15px;
+  height: 9px;
+}
+
+#section-2 .festive-quote-text {
+  font-size: clamp(9.5px, 1.25vh, 11.5px);
+  line-height: 1.34;
+  max-width: 190px;
+}
+
+#section-2 .festive-divider {
+  margin-top: 4px;
+  max-width: 110px;
+  gap: 5px;
+}
+
+#section-2 .festive-div-dot {
+  width: 2.5px;
+  height: 2.5px;
+}
+
+#section-2 .festive-div-lotus {
+  width: 15px;
+  height: 9px;
+}
+
+/* Section 4 Specific Typography Refinements */
+#section-4 .festive-typography-overlay {
+  top: 12.5%;
+}
+
+/* ==========================================================================
+   SECTION 5 WISH TYPOGRAPHY (MATCHING ORIGINAL FESTIVE ARTWORK STYLE)
+   ========================================================================== */
+.section5-quote-content {
+  position: absolute;
+  top: 13.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 440px;
+  text-align: center;
+  z-index: 30;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sec5-serif-text {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(17px, 2.3vh, 22px);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.34;
+  letter-spacing: 0.015em;
+  color: #fff9ed;
+  text-shadow:
+    0 2px 8px rgba(18, 4, 28, 0.95),
+    0 0 20px rgba(255, 215, 120, 0.35);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.sec5-script-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.sec5-script-word {
+  font-family: 'Great Vibes', 'Alex Brush', cursive;
+  font-size: clamp(38px, 5.0vh, 52px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: #fff7e4;
+  text-shadow:
+    0 2px 10px rgba(18, 4, 28, 0.95),
+    0 0 25px rgba(255, 225, 130, 0.45);
+  display: inline-block;
+  padding: 0 2px;
+}
+
+.sec5-wing {
+  display: inline-flex;
+  align-items: center;
+  filter: drop-shadow(0 1px 4px rgba(18, 4, 28, 0.9));
+  opacity: 0.92;
+}
+
+.sec5-wing.left {
+  transform: translateY(-2px);
+}
+
+.sec5-wing.right {
+  transform: translateY(-2px);
+}
+
+.sec5-lotus-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  width: 100%;
+  max-width: 220px;
+}
+
+.sec5-div-line {
+  flex: 1;
+  height: 1.2px;
+  background: linear-gradient(90deg, transparent, rgba(250, 215, 125, 0.75), transparent);
+}
+
+.sec5-div-dot {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: #ffe599;
+  box-shadow: 0 0 6px rgba(255, 220, 100, 0.8);
+}
+
+.sec5-div-lotus {
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
+  flex-shrink: 0;
+}
+
+.quote-sparkle {
+  display: inline-block;
+  margin-left: 2px;
+  font-style: normal;
+  font-size: clamp(16px, 2.2vh, 22px);
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.9));
+  animation: sparkleTwinkle 2.6s ease-in-out infinite;
+}
+
+@keyframes sparkleTwinkle {
+
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.92;
+  }
+
+  50% {
+    transform: scale(1.22) rotate(10deg);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   SECTION 6 LUXURY TYPOGRAPHY & WEBSITE BUTTON (HAUTE COUTURE DESIGN)
+   ========================================================================== */
+.section6-luxury-content {
+  position: absolute;
+  top: 13%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 440px;
+  text-align: center;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.luxury-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4.5px;
+  color: #dfc282;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  text-shadow: 0 0 14px rgba(255, 215, 0, 0.45);
+  opacity: 0.88;
+}
+
+.luxury-title {
+  font-family: 'Bodoni Moda', 'Playfair Display', 'Didot', Georgia, serif;
+  font-size: clamp(32px, 4.6vh, 44px);
+  font-weight: 600;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  line-height: 1.14;
+  background: linear-gradient(180deg, #ffffff 0%, #fff4e0 45%, #e5c386 85%, #b88d3e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 25px rgba(255, 215, 120, 0.28));
+  margin: 0;
+}
+
+.luxury-subtitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(16px, 2.3vh, 21px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: #faeedc;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 22px rgba(255, 215, 120, 0.25);
+  margin: 8px 0 0 0;
+}
+
+.luxury-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.luxury-cta-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(220, 185, 120, 0.65), transparent);
+}
+
+.luxury-cta-text {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3.5px;
+  color: #e5c378;
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+  white-space: nowrap;
+}
+
+/* Haute Joaillerie 24K Polished Gold Capsule Button */
+.luxury-button {
+  position: relative;
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 36px;
+  background: linear-gradient(135deg, #fff8e7 0%, #f5d688 25%, #d8a649 65%, #aa7722 100%);
+  border: 1px solid rgba(255, 250, 225, 0.9);
+  border-radius: 999px;
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.75),
+    0 0 35px rgba(230, 180, 80, 0.45),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 5px rgba(120, 75, 10, 0.4);
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.luxury-btn-shine {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: skewX(-25deg);
+  animation: luxuryGleam 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes luxuryGleam {
+
+  0%,
+  70% {
+    left: -120%;
+  }
+
+  90%,
+  100% {
+    left: 140%;
+  }
+}
+
+.luxury-button:hover .luxury-btn-shine {
+  animation: none;
+  left: 140%;
+  transition: left 0.65s ease;
+}
+
+.luxury-btn-text {
+  font-family: 'Cinzel', serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: #1a0f02;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.luxury-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(26, 15, 2, 0.12);
+  border: 1px solid rgba(26, 15, 2, 0.22);
+  color: #1a0f02;
+  transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.luxury-button:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: #ffffff;
+  box-shadow:
+    0 16px 45px rgba(0, 0, 0, 0.85),
+    0 0 50px rgba(255, 215, 100, 0.7),
+    inset 0 1.5px 3px rgba(255, 255, 255, 1);
+}
+
+.luxury-button:hover .luxury-btn-icon {
+  background: rgba(26, 15, 2, 0.22);
+  transform: translate(2px, -2px);
+}
+
+.luxury-button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* ==========================================================================
+   VISUAL POSITION ADJUSTER HUD (DESKTOP SIDEBAR OUTSIDE PHONE FRAME)
+   ========================================================================== */
+.adjuster-panel {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 350px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: rgba(18, 6, 36, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  border-radius: 18px;
+  padding: 14px 18px;
+  z-index: 1000;
+  color: #fff;
+  font-family: inherit;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  touch-action: auto;
+}
+
+.adjuster-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.adjuster-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 215, 0, 0.35);
+  border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+  .adjuster-panel {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: 12px;
+    transform: translateX(-50%);
+    width: min(94vw, 440px);
+  }
+}
+
+.adjuster-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffd700;
+}
+
+.adjuster-select {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  background: #1f0b33;
+  color: #ffd700;
+  cursor: pointer;
+  outline: none;
+}
+
+.adjuster-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.adjuster-tab {
+  flex: 1 1 auto;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ddd;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.adjuster-tab.active {
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  color: #1a0826;
+  border-color: #ffd700;
+  box-shadow: 0 2px 10px rgba(255, 215, 0, 0.4);
+}
+
+.adjuster-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.adjuster-row label {
+  width: 75px;
+  font-size: 11px;
+  color: #bbb;
+}
+
+.adjuster-row input[type="range"] {
+  flex: 1;
+  cursor: pointer;
+}
+
+.adjuster-val {
+  width: 48px;
+  text-align: right;
+  font-family: monospace;
+  font-size: 11px;
+  color: #ffd700;
+}
+
+.adjuster-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.adjuster-btn {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.adjuster-btn-copy {
+  background: linear-gradient(135deg, #00e676, #00b0ff);
+  color: #0d1b2a;
+}
+
+.adjuster-btn-toggle {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.adjuster-btn:active {
+  transform: scale(0.96);
+}
+
+.adjuster-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 230, 118, 0.95);
+  color: #062312;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 10px 22px;
+  border-radius: 24px;
+  z-index: 10000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 }
