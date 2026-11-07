@@ -32,6 +32,8 @@ body {
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: none;
 }
 
 /* Individual Fullscreen Story Section */
@@ -45,6 +47,8 @@ body {
   position: relative;
   overflow: hidden;
   background: var(--bg);
+  contain: layout paint;
+  transform: translateZ(0);
 }
 
 /* Centered Canvas Container that preserves aspect ratio */
@@ -145,6 +149,22 @@ body {
   box-shadow: 0 0 6px rgba(255, 215, 0, 0.6);
   height: 4px;
   transition: height 0.2s ease;
+}
+
+/* Gentle pulse when audio is waiting to be played */
+.festive-music-btn:not(.playing) {
+  animation: musicPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 14px rgba(255, 215, 100, 0.25);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 215, 100, 0.65);
+  }
 }
 
 .festive-music-btn.playing .music-wave-bar {
@@ -256,12 +276,24 @@ body {
   font-size: clamp(38px, 5.2vh, 52px);
   font-weight: 400;
   line-height: 1.05;
-  color: #fff7e4;
-  text-shadow:
-    0 2px 10px rgba(18, 4, 28, 0.95),
-    0 0 26px rgba(255, 225, 130, 0.45);
+  background: linear-gradient(115deg, #fff9ee 0%, #ffe08a 25%, #ffffff 50%, #f5c862 75%, #fff9ee 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(18, 4, 28, 0.95)) drop-shadow(0 0 20px rgba(255, 215, 100, 0.35));
   margin: -2px 0 0 0;
   padding: 0 4px;
+  animation: goldSheenSweep 5s ease-in-out infinite;
+  will-change: background-position;
+}
+
+@keyframes goldSheenSweep {
+  0%, 20% {
+    background-position: 200% 0;
+  }
+  80%, 100% {
+    background-position: -200% 0;
+  }
 }
 
 .festive-title-diya {
@@ -335,6 +367,117 @@ body {
 
 #section-1 .festive-serif-lead {
   font-size: clamp(17px, 2.4vh, 22px);
+}
+
+/* ==========================================================================
+   SECTION 1 LUXURY FESTIVE SCROLL DOWN INDICATOR (2 DOWNWARD CHEVRONS)
+   ========================================================================== */
+.festive-scroll-indicator {
+  position: absolute;
+  bottom: clamp(16px, 2.8vh, 26px);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: -moz-fit-content;
+  width: fit-content;
+  z-index: 35;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 8px 18px;
+  cursor: pointer;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+}
+
+.festive-scroll-indicator:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 0 10px rgba(255, 215, 120, 0.65));
+}
+
+.festive-scroll-indicator:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.scroll-indicator-text {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(9px, 1.25vh, 11px);
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #fff4db;
+  text-shadow:
+    0 1px 8px rgba(0, 0, 0, 0.95),
+    0 0 12px rgba(255, 215, 100, 0.45);
+  white-space: nowrap;
+  margin-left: 3.5px;
+  transition: color 0.3s ease;
+}
+
+.festive-scroll-indicator:hover .scroll-indicator-text {
+  color: #ffffff;
+  text-shadow:
+    0 1px 8px rgba(0, 0, 0, 0.95),
+    0 0 16px rgba(255, 225, 140, 0.85);
+}
+
+.scroll-indicator-arrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  margin-top: 1px;
+}
+
+.scroll-chevron {
+  display: block;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 8px rgba(255, 215, 100, 0.5));
+  will-change: transform, opacity;
+}
+
+.scroll-chevron.chevron-top {
+  animation: scrollChevronBounce 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.scroll-chevron.chevron-bottom {
+  animation: scrollChevronBounce 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite 0.22s;
+}
+
+@keyframes scrollChevronBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+#section-1:not(.is-active) .festive-scroll-indicator {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+#section-1.is-active .festive-scroll-indicator {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.65s,
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.65s;
+}
+
+html.has-gsap #section-1 .festive-scroll-indicator {
+  transition: none !important;
 }
 
 /* Section 2 Specific Typography (Delicate Compact Right-Top Layout matching bg2_backup) */
@@ -415,6 +558,22 @@ body {
   top: 12.5%;
 }
 
+/* Section 4 Background Camera Focus Reveal (Slow unblur into original form) */
+#section-4 #c4 {
+  transition: filter 1.8s cubic-bezier(0.16, 1, 0.3, 1), transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: filter, transform;
+}
+
+#section-4:not(.is-active) #c4 {
+  filter: blur(16px);
+  transform: scale(1.05);
+}
+
+#section-4.is-active #c4 {
+  filter: blur(0px);
+  transform: scale(1);
+}
+
 /* ==========================================================================
    SECTION 5 WISH TYPOGRAPHY (MATCHING ORIGINAL FESTIVE ARTWORK STYLE)
    ========================================================================== */
@@ -461,12 +620,15 @@ body {
   font-size: clamp(38px, 5.0vh, 52px);
   font-weight: 400;
   line-height: 1.05;
-  color: #fff7e4;
-  text-shadow:
-    0 2px 10px rgba(18, 4, 28, 0.95),
-    0 0 25px rgba(255, 225, 130, 0.45);
+  background: linear-gradient(115deg, #fff9ee 0%, #ffe08a 25%, #ffffff 50%, #f5c862 75%, #fff9ee 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(18, 4, 28, 0.95)) drop-shadow(0 0 20px rgba(255, 215, 100, 0.35));
   display: inline-block;
   padding: 0 2px;
+  animation: goldSheenSweep 5s ease-in-out infinite 0.8s;
+  will-change: background-position;
 }
 
 .sec5-wing {
@@ -511,29 +673,6 @@ body {
 .sec5-div-lotus {
   filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
   flex-shrink: 0;
-}
-
-.quote-sparkle {
-  display: inline-block;
-  margin-left: 2px;
-  font-style: normal;
-  font-size: clamp(16px, 2.2vh, 22px);
-  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.9));
-  animation: sparkleTwinkle 2.6s ease-in-out infinite;
-}
-
-@keyframes sparkleTwinkle {
-
-  0%,
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 0.92;
-  }
-
-  50% {
-    transform: scale(1.22) rotate(10deg);
-    opacity: 1;
-  }
 }
 
 /* ==========================================================================
@@ -882,4 +1021,126 @@ body {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
   pointer-events: none;
   transition: opacity 0.3s ease;
+}
+
+/* ==========================================================================
+   HIGH-PERFORMANCE DESIGNER TYPOGRAPHY ANIMATION SYSTEM (60FPS LOCKED)
+   GPU-composited transforms + opacity only (zero layout reflows, zero blur lag)
+   ========================================================================== */
+
+/* 1. RESTING STATE (BEFORE SECTION BECOMES ACTIVE) */
+.story-section .festive-lead-with-rays,
+.story-section .sec2-title-wrapper,
+.story-section .festive-script-title,
+.story-section .festive-title-diya,
+.story-section .festive-quote-text,
+.story-section .festive-divider,
+.story-section .sec5-serif-text,
+.story-section .sec5-script-container,
+.story-section .sec5-lotus-divider,
+.story-section .luxury-eyebrow,
+.story-section .luxury-title,
+.story-section .luxury-subtitle,
+.story-section .luxury-cta,
+.story-section .luxury-button {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.4s ease,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+/* When GSAP is active, let GSAP drive hardware transforms directly with zero CSS transition delay */
+html.has-gsap .story-section .festive-lead-with-rays,
+html.has-gsap .story-section .festive-ray,
+html.has-gsap .story-section .sec2-title-wrapper,
+html.has-gsap .story-section .festive-script-title,
+html.has-gsap .story-section .festive-title-diya,
+html.has-gsap .story-section .festive-quote-text,
+html.has-gsap .story-section .festive-divider,
+html.has-gsap .story-section .sec5-serif-text,
+html.has-gsap .story-section .sec5-script-container,
+html.has-gsap .story-section .sec5-lotus-divider,
+html.has-gsap .story-section .luxury-eyebrow,
+html.has-gsap .story-section .luxury-title,
+html.has-gsap .story-section .luxury-subtitle,
+html.has-gsap .story-section .luxury-cta,
+html.has-gsap .story-section .luxury-cta-line,
+html.has-gsap .story-section .luxury-button,
+html.has-gsap .story-section .festive-div-line,
+html.has-gsap .story-section .sec5-div-line,
+html.has-gsap #section-4 #c4 {
+  transition: none !important;
+}
+
+/* Divider lines initial collapsed state */
+.story-section .festive-div-line,
+.story-section .sec5-div-line {
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 2. STAGGERED CINEMATIC REVEAL (WHEN SECTION IS ACTIVE) */
+
+/* Stage 1: Delicate Rays, Eyebrows & Lead Serif (0.08s) */
+.story-section.is-active .festive-lead-with-rays,
+.story-section.is-active .sec2-title-wrapper,
+.story-section.is-active .luxury-eyebrow {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+}
+
+/* Stage 2: Grand Calligraphy Script Titles & Main Heading (0.22s) */
+.story-section.is-active .festive-script-title,
+.story-section.is-active .sec5-script-container,
+.story-section.is-active .luxury-title {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+}
+
+/* Stage 3: Sacred Diya Icon, Subtitle & Section 5 Lead (0.36s) */
+.story-section.is-active .festive-title-diya,
+.story-section.is-active .sec5-serif-text,
+.story-section.is-active .luxury-subtitle {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.36s,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.36s;
+}
+
+/* Stage 4: Poetic Quotes & Luxury CTA Text (0.50s) */
+.story-section.is-active .festive-quote-text,
+.story-section.is-active .luxury-cta {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.50s,
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.50s;
+}
+
+/* Stage 5: Lotus Divider & Interactive Button (0.64s) */
+.story-section.is-active .festive-divider,
+.story-section.is-active .sec5-lotus-divider,
+.story-section.is-active .luxury-button {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.64s,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.64s;
+}
+
+/* Divider lines smoothly draw outward */
+.story-section.is-active .festive-div-line,
+.story-section.is-active .sec5-div-line {
+  transform: scaleX(1);
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.72s;
 }

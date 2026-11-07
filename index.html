@@ -11,6 +11,10 @@
     href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Cinzel:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- High Priority Preload for Instant Section 1 Display -->
+  <link rel="preload" as="image" href="assets/bg1.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/Family%20Celebrating%20Diwali%20with%20Diyas%20and%20Rangoli.webp" type="image/webp">
 </head>
 
 <body>
@@ -86,6 +90,19 @@
             </div>
           </div>
         </div>
+
+        <!-- Luxury Festive Scroll Down Indicator with 2 Downward Chevrons -->
+        <button class="festive-scroll-indicator" id="scrollIndicatorBtn" aria-label="Scroll down to next section">
+          <span class="scroll-indicator-text">Scroll Down</span>
+          <div class="scroll-indicator-arrows" aria-hidden="true">
+            <svg class="scroll-chevron chevron-top" viewBox="0 0 24 14" width="16" height="9" fill="none">
+              <path d="M2 2 L12 11 L22 2" stroke="#ffe599" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="scroll-chevron chevron-bottom" viewBox="0 0 24 14" width="16" height="9" fill="none">
+              <path d="M2 2 L12 11 L22 2" stroke="#ffe599" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </button>
       </div>
     </section>
 
@@ -278,7 +295,6 @@
                 <path d="M3 9.5 C9 8 15 8 22 10" stroke="#ffe599" stroke-width="2.2" stroke-linecap="round" />
               </svg>
             </span>
-            <span class="quote-sparkle">✨</span>
           </div>
           <div class="sec5-lotus-divider" aria-hidden="true">
             <span class="sec5-div-line"></span>
@@ -327,6 +343,8 @@
     </section>
   </main>
 
+  <!-- GSAP Animation Engine (Industry-Standard 60FPS Performance) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="script.js"></script>
 </body>
 

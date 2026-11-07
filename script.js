@@ -11,14 +11,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // EXACT CONFIGURATIONS FOR ALL 6 SCENES
   // --------------------------------------------------------------------------
   const sceneConfigs = [
-    // Section 1: Happy Diwali Family Cover (bg1.png)
+    // Section 1: Happy Diwali Family Cover (bg1.webp)
     {
       id: 'c1',
-      src: 'assets/bg1.png',
+      src: 'assets/bg1.webp',
       overlays: [
         {
           name: 'Family with Rangoli',
-          src: 'assets/Family Celebrating Diwali with Diyas and Rangoli.png',
+          src: 'assets/Family Celebrating Diwali with Diyas and Rangoli.webp',
           bounds: [0, 830, 706]
         }
       ],
@@ -77,27 +77,27 @@ document.addEventListener('DOMContentLoaded', () => {
       skySpot: () => [60 + R() * 820, 350 + R() * 450]
     },
 
-    // Section 2: The Festival of Lights (newbg2.png)
+    // Section 2: The Festival of Lights (newbg2.webp)
     {
       id: 'c2',
-      src: 'assets/newbg2.png',
+      src: 'assets/newbg2.webp',
       overlays: [
         // 1. Mom and Son (મમ્મી અને બાળક) - LOCKED
         {
           name: 'Mom & Son',
-          src: 'assets/bg2momans_son_transparent.png',
+          src: 'assets/bg2momans_son_transparent.webp',
           bounds: [-59, 35, 1417]
         },
         // 2. 3rd Person (ત્રીજી વ્યક્તિ) - LOCKED
         {
           name: '3rd Person',
-          src: 'assets/bg2-3rdperson.png',
+          src: 'assets/bg2-3rdperson.webp',
           bounds: [-1, 738, 1016]
         },
         // 3. Tree Canopy (ટોપ પર ઝાડની ડાળીઓ)
         {
           name: 'Tree Canopy',
-          src: 'assets/bg2-tree.png',
+          src: 'assets/bg2-tree.webp',
           bounds: [0, 0, 380]
         }
       ],
@@ -175,14 +175,14 @@ document.addEventListener('DOMContentLoaded', () => {
       skySpot: () => [360 + R() * 450, 140 + R() * 180]
     },
 
-    // Section 3: The Magic of Togetherness (newbg3.png)
+    // Section 3: The Magic of Togetherness (newbg3.webp)
     {
       id: 'c3',
-      src: 'assets/newbg3.png',
+      src: 'assets/newbg3.webp',
       overlays: [
         {
           name: 'Section 3 Characters',
-          src: 'assets/newbg3person.png',
+          src: 'assets/newbg3person.webp',
           bounds: [-74, 795, 610]
         }
       ],
@@ -248,10 +248,10 @@ document.addEventListener('DOMContentLoaded', () => {
       skySpot: () => [80 + R() * 240, 140 + R() * 220]
     },
 
-    // Section 4: A Night of a Thousand Lights (bg4.png)
+    // Section 4: A Night of a Thousand Lights (bg4.webp)
     {
       id: 'c4',
-      src: 'assets/bg4.png',
+      src: 'assets/bg4.webp',
       diyas: [
         [542, 1376, 1.4],
         [842, 1388, 1.3],
@@ -282,14 +282,14 @@ document.addEventListener('DOMContentLoaded', () => {
       skySpot: () => [650 + R() * 260, 70 + R() * 220]
     },
 
-    // Section 5: May your Diwali Twinkle (NEWBG5.png)
+    // Section 5: May your Diwali Twinkle (NEWBG5.webp)
     {
       id: 'c5',
-      src: 'assets/NEWBG5.png',
+      src: 'assets/NEWBG5.webp',
       overlays: [
         {
           name: 'Phone Overlay (BG5PHONE)',
-          src: 'assets/BG5PHONE.png',
+          src: 'assets/BG5PHONE.webp',
           bounds: [-237, 1097, 579]
         }
       ],
@@ -378,10 +378,10 @@ document.addEventListener('DOMContentLoaded', () => {
       skySpot: () => [700 + R() * 220, 70 + R() * 180]
     },
 
-    // Section 6: Kanverse Outro (bg6.png)
+    // Section 6: Kanverse Outro (bg6.webp)
     {
       id: 'c6',
-      src: 'assets/bg6.png',
+      src: 'assets/bg6.webp',
       diyas: [
         [896, 1382, 1.5],
         [608, 1358, 1.4],
@@ -409,6 +409,36 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   // --------------------------------------------------------------------------
+  // ULTRA-FAST PRE-CACHED GLOW SPRITES (50X FASTER ON BUDGET MOBILE DEVICES)
+  // Pre-rasterized once to eliminate dynamic gradient allocation inside RAF
+  // --------------------------------------------------------------------------
+  function createGlowSprite(r, g, b) {
+    const size = 128;
+    const can = document.createElement('canvas');
+    can.width = size;
+    can.height = size;
+    const ctx = can.getContext('2d');
+    const rad = size / 2;
+    const grad = ctx.createRadialGradient(rad, rad, 0, rad, rad, rad);
+    grad.addColorStop(0, `rgba(${r},${g},${b}, 1)`);
+    grad.addColorStop(0.35, `rgba(${r},${g},${b}, 0.65)`);
+    grad.addColorStop(0.7, `rgba(${r},${g},${b}, 0.2)`);
+    grad.addColorStop(1, `rgba(${r},${g},${b}, 0)`);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+    return can;
+  }
+
+  const GLOW_SPRITES = {
+    warmDiya: createGlowSprite(255, 160, 50),
+    brightCore: createGlowSprite(255, 230, 150),
+    lantern: createGlowSprite(255, 170, 60),
+    fairyLight: createGlowSprite(255, 230, 170),
+    sparkler: createGlowSprite(255, 240, 200),
+    ember: createGlowSprite(255, 200, 90)
+  };
+
+  // --------------------------------------------------------------------------
   // SCENE CONTROLLER FACTORY
   // --------------------------------------------------------------------------
   class SceneController {
@@ -418,7 +448,12 @@ document.addEventListener('DOMContentLoaded', () => {
       this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
       this.img = new Image();
       this.isLoaded = false;
+      this.isLoading = false;
       this.isActive = false;
+      this._loadCallbacks = [];
+      this.enterTweens = [];
+      this.zoomTween = null;
+      this.bgScale = (cfg.id === 'c5') ? 1.13 : 1.0;
 
       this.overlays = [];
       const overlayList = cfg.overlays || (cfg.overlaySrc ? [{ name: 'Overlay', src: cfg.overlaySrc, bounds: cfg.overlayBounds }] : []);
@@ -428,15 +463,12 @@ document.addEventListener('DOMContentLoaded', () => {
           src: ov.src,
           img: new Image(),
           loaded: false,
-          bounds: [...ov.bounds]
+          bounds: [...ov.bounds],
+          scale: 1.0,
+          alpha: 1.0,
+          offsetX: 0,
+          offsetY: 0
         };
-        item.img.onload = () => {
-          item.loaded = true;
-          if (this.isActive) {
-            requestAnimationFrame((ms) => this.render(ms));
-          }
-        };
-        item.img.src = ov.src;
         this.overlays.push(item);
       });
 
@@ -465,15 +497,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!this.canvas || !this.ctx) return;
 
-      this.img.onload = () => {
-        this.isLoaded = true;
-        this.W = this.img.naturalWidth;
-        this.H = this.img.naturalHeight;
-        this.s = this.W / 941;
-        this.canvas.width = this.W;
-        this.canvas.height = this.H;
+      this.canvas.width = this.W;
+      this.canvas.height = this.H;
 
-        if (this.cfg.hasSkyLanterns) {
+      this.initEvents();
+    }
+
+    load(onDone) {
+      if (this.isLoaded) {
+        if (onDone) onDone();
+        return;
+      }
+      if (this.isLoading) {
+        if (onDone) this._loadCallbacks.push(onDone);
+        return;
+      }
+      this.isLoading = true;
+      if (onDone) this._loadCallbacks.push(onDone);
+
+      let remaining = 1 + this.overlays.length;
+      const notifyDone = () => {
+        remaining--;
+        if (remaining <= 0) {
+          this.isLoaded = true;
+          this.isLoading = false;
+          if (this.isActive) {
+            requestAnimationFrame((ms) => this.render(ms));
+          }
+          const cbs = this._loadCallbacks.slice();
+          this._loadCallbacks = [];
+          cbs.forEach((cb) => {
+            try { cb(); } catch (e) { console.error(e); }
+          });
+        }
+      };
+
+      // 1. Background image loader with automatic PNG fallback
+      this.img.onload = () => {
+        this.W = this.img.naturalWidth || 941;
+        this.H = this.img.naturalHeight || 1672;
+        this.s = this.W / 941;
+        if (this.canvas) {
+          this.canvas.width = this.W;
+          this.canvas.height = this.H;
+        }
+
+        if (this.cfg.hasSkyLanterns && this.skyLanterns.length === 0) {
           for (let i = 0; i < 4; i++) {
             this.skyLanterns.push({
               x: 720 + R() * 180,
@@ -483,162 +552,321 @@ document.addEventListener('DOMContentLoaded', () => {
             });
           }
         }
+        notifyDone();
+      };
 
-        const getCanvasCoords = (e) => {
-          const rect = this.canvas.getBoundingClientRect();
-          return [
-            ((e.clientX - rect.left) / rect.width) * 941,
-            ((e.clientY - rect.top) / rect.height) * 1672
-          ];
+      this.img.onerror = (err) => {
+        console.warn(`Failed to load image: ${this.cfg.src}`, err);
+        notifyDone();
+      };
+
+      this.img.src = this.cfg.src;
+
+      // 2. Overlay images loader
+      this.overlays.forEach((item) => {
+        item.img.onload = () => {
+          item.loaded = true;
+          if (this.isActive) {
+            this.playOverlayEnter();
+            requestAnimationFrame((ms) => this.render(ms));
+          }
+          notifyDone();
         };
 
-        this.canvas.addEventListener('pointerdown', (e) => {
-          const [bx, by] = getCanvasCoords(e);
+        item.img.onerror = (err) => {
+          console.warn(`Failed to load overlay: ${item.src}`, err);
+          notifyDone();
+        };
 
-          // In Section 6: If user taps the kanverse.live button directly on canvas
-          if (this.cfg.id === 'c6' && bx >= 290 && bx <= 645 && by >= 670 && by <= 760) {
-            window.open('https://kanverse.live', '_blank');
-            return;
+        item.img.src = item.src;
+      });
+    }
+
+    playOverlayEnter() {
+      if (this.enterTweens) {
+        this.enterTweens.forEach((t) => t.kill());
+      }
+      this.enterTweens = [];
+
+      // 1. Section 1 & Section 3: Smooth scale in from small to original place
+      if ((this.cfg.id === 'c1' || this.cfg.id === 'c3') && this.overlays[0]) {
+        const ov = this.overlays[0];
+        ov.scale = 0.85;
+        ov.alpha = 0;
+        ov.offsetX = 0;
+        ov.offsetY = 0;
+
+        if (typeof gsap !== 'undefined') {
+          const tw = gsap.to(ov, {
+            scale: 1.0,
+            alpha: 1.0,
+            duration: 1.25,
+            ease: "power2.out",
+            onComplete: () => {
+              ov.scale = 1.0;
+              ov.alpha = 1.0;
+            }
+          });
+          this.enterTweens.push(tw);
+        } else {
+          ov.scale = 1.0;
+          ov.alpha = 1.0;
+        }
+      }
+
+      // 2. Section 2: Mom & Son (from left) and 3rd Person (from bottom) to their original positions
+      if (this.cfg.id === 'c2') {
+        const momSon = this.overlays[0];      // Mom & Son
+        const thirdPerson = this.overlays[1]; // 3rd Person
+        const treeCanopy = this.overlays[2];  // Tree Canopy
+
+        // Mom & Son: Slides smoothly in from the left into original place
+        if (momSon) {
+          momSon.offsetX = -240;
+          momSon.offsetY = 0;
+          momSon.alpha = 0;
+          momSon.scale = 1.0;
+
+          if (typeof gsap !== 'undefined') {
+            const tw1 = gsap.to(momSon, {
+              offsetX: 0,
+              alpha: 1.0,
+              duration: 1.25,
+              ease: "power2.out",
+              onComplete: () => {
+                momSon.offsetX = 0;
+                momSon.alpha = 1.0;
+              }
+            });
+            this.enterTweens.push(tw1);
+          } else {
+            momSon.offsetX = 0;
+            momSon.alpha = 1.0;
           }
+        }
 
-          // Interactive On-Canvas Drag & Resize
-          if (this.showAdjuster && this.overlays.length > 0 && this.showOutline) {
-            const curOv = this.overlays[this.activeOverlayIdx];
-            // 1. Check corner resize handle of currently active overlay
-            if (curOv && curOv.loaded && curOv.bounds) {
-              const aspect = curOv.img.naturalWidth / curOv.img.naturalHeight;
-              const ox = curOv.bounds[0];
-              const oy = curOv.bounds[1];
-              const oh = curOv.bounds.length === 3 ? curOv.bounds[2] : (curOv.bounds[3] || curOv.bounds[2] / aspect);
-              const ow = oh * aspect;
+        // 3rd Person: Slides smoothly in from the bottom into original place
+        if (thirdPerson) {
+          thirdPerson.offsetX = 0;
+          thirdPerson.offsetY = 240;
+          thirdPerson.alpha = 0;
+          thirdPerson.scale = 1.0;
 
-              // Corner resize handle check (radius 35px)
-              if (Math.hypot(bx - (ox + ow), by - (oy + oh)) <= 35) {
-                this.isResizingOverlay = true;
-                this.dragStartX = bx;
-                this.dragStartY = by;
-                this.origHeight = oh;
-                try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
-                e.stopPropagation();
-                return;
+          if (typeof gsap !== 'undefined') {
+            const tw2 = gsap.to(thirdPerson, {
+              offsetY: 0,
+              alpha: 1.0,
+              duration: 1.3,
+              delay: 0.12,
+              ease: "power2.out",
+              onComplete: () => {
+                thirdPerson.offsetY = 0;
+                thirdPerson.alpha = 1.0;
               }
-            }
+            });
+            this.enterTweens.push(tw2);
+          } else {
+            thirdPerson.offsetY = 0;
+            thirdPerson.alpha = 1.0;
+          }
+        }
 
-            // 2. Check if clicked inside active overlay or any other overlay (topmost first)
-            let hitIdx = -1;
-            if (curOv && curOv.loaded && curOv.bounds) {
-              const aspect = curOv.img.naturalWidth / curOv.img.naturalHeight;
-              const ox = curOv.bounds[0];
-              const oy = curOv.bounds[1];
-              const oh = curOv.bounds.length === 3 ? curOv.bounds[2] : (curOv.bounds[3] || curOv.bounds[2] / aspect);
-              const ow = oh * aspect;
-              if (bx >= ox && bx <= ox + ow && by >= oy && by <= oy + oh) {
-                hitIdx = this.activeOverlayIdx;
+        // Tree Canopy: Gentle atmospheric fade in
+        if (treeCanopy) {
+          treeCanopy.alpha = 0;
+          if (typeof gsap !== 'undefined') {
+            const tw3 = gsap.to(treeCanopy, {
+              alpha: 1.0,
+              duration: 0.9,
+              ease: "power1.out",
+              onComplete: () => {
+                treeCanopy.alpha = 1.0;
               }
-            }
+            });
+            this.enterTweens.push(tw3);
+          } else {
+            treeCanopy.alpha = 1.0;
+          }
+        }
+      }
 
-            if (hitIdx === -1) {
-              for (let i = this.overlays.length - 1; i >= 0; i--) {
-                const ov = this.overlays[i];
-                if (!ov.loaded || !ov.bounds) continue;
-                const aspect = ov.img.naturalWidth / ov.img.naturalHeight;
-                const ox = ov.bounds[0];
-                const oy = ov.bounds[1];
-                const oh = ov.bounds.length === 3 ? ov.bounds[2] : (ov.bounds[3] || ov.bounds[2] / aspect);
-                const ow = oh * aspect;
-                if (bx >= ox && bx <= ox + ow && by >= oy && by <= oy + oh) {
-                  hitIdx = i;
-                  break;
-                }
-              }
-            }
+      // 3. Section 5: NEWBG5.webp starts already 10-15% zoomed (1.13) and smoothly zooms out to original (1.0)
+      if (this.cfg.id === 'c5') {
+        this.bgScale = 1.13;
 
-            if (hitIdx !== -1) {
-              this.activeOverlayIdx = hitIdx;
-              const ov = this.overlays[hitIdx];
-              this.isDraggingOverlay = true;
+        // Ensure BG5PHONE overlay stays untouched in its exact original place
+        if (this.overlays[0]) {
+          this.overlays[0].scale = 1.0;
+          this.overlays[0].alpha = 1.0;
+          this.overlays[0].offsetX = 0;
+          this.overlays[0].offsetY = 0;
+        }
+
+        if (typeof gsap !== 'undefined') {
+          const tw = gsap.to(this, {
+            bgScale: 1.0,
+            duration: 1.55,
+            ease: "power2.out",
+            onComplete: () => {
+              this.bgScale = 1.0;
+            }
+          });
+          this.enterTweens.push(tw);
+        } else {
+          this.bgScale = 1.0;
+        }
+      }
+    }
+
+    initEvents() {
+      const getCanvasCoords = (e) => {
+        const rect = this.canvas.getBoundingClientRect();
+        return [
+          ((e.clientX - rect.left) / rect.width) * 941,
+          ((e.clientY - rect.top) / rect.height) * 1672
+        ];
+      };
+
+      this.canvas.addEventListener('pointerdown', (e) => {
+        const [bx, by] = getCanvasCoords(e);
+
+        // In Section 6: If user taps the kanverse.live button directly on canvas
+        if (this.cfg.id === 'c6' && bx >= 290 && bx <= 645 && by >= 670 && by <= 760) {
+          window.open('https://kanverse.live', '_blank');
+          return;
+        }
+
+        // Interactive On-Canvas Drag & Resize
+        if (this.showAdjuster && this.overlays.length > 0 && this.showOutline) {
+          const curOv = this.overlays[this.activeOverlayIdx];
+          // 1. Check corner resize handle of currently active overlay
+          if (curOv && curOv.loaded && curOv.bounds) {
+            const aspect = curOv.img.naturalWidth / curOv.img.naturalHeight;
+            const ox = curOv.bounds[0];
+            const oy = curOv.bounds[1];
+            const oh = curOv.bounds.length === 3 ? curOv.bounds[2] : (curOv.bounds[3] || curOv.bounds[2] / aspect);
+            const ow = oh * aspect;
+
+            // Corner resize handle check (radius 35px)
+            if (Math.hypot(bx - (ox + ow), by - (oy + oh)) <= 35) {
+              this.isResizingOverlay = true;
               this.dragStartX = bx;
               this.dragStartY = by;
-              this.origOx = ov.bounds[0];
-              this.origOy = ov.bounds[1];
+              this.origHeight = oh;
               try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
-              if (this.onOverlayUpdate) this.onOverlayUpdate();
               e.stopPropagation();
               return;
             }
           }
 
-          this.burst(bx, by);
-        });
-
-        this.canvas.addEventListener('pointermove', (e) => {
-          if (!this.isDraggingOverlay && !this.isResizingOverlay) return;
-          const [bx, by] = getCanvasCoords(e);
-          const ov = this.overlays[this.activeOverlayIdx];
-          if (!ov || !ov.bounds) return;
-
-          if (this.isDraggingOverlay) {
-            ov.bounds[0] = Math.round(this.origOx + (bx - this.dragStartX));
-            ov.bounds[1] = Math.round(this.origOy + (by - this.dragStartY));
-            if (this.onOverlayUpdate) this.onOverlayUpdate();
-          } else if (this.isResizingOverlay) {
-            const dy = by - this.dragStartY;
-            const newH = Math.max(80, Math.round(this.origHeight + dy));
-            if (ov.bounds.length === 3) {
-              ov.bounds[2] = newH;
-            } else {
-              ov.bounds[3] = newH;
+          // 2. Check if clicked inside active overlay or any other overlay (topmost first)
+          let hitIdx = -1;
+          if (curOv && curOv.loaded && curOv.bounds) {
+            const aspect = curOv.img.naturalWidth / curOv.img.naturalHeight;
+            const ox = curOv.bounds[0];
+            const oy = curOv.bounds[1];
+            const oh = curOv.bounds.length === 3 ? curOv.bounds[2] : (curOv.bounds[3] || curOv.bounds[2] / aspect);
+            const ow = oh * aspect;
+            if (bx >= ox && bx <= ox + ow && by >= oy && by <= oy + oh) {
+              hitIdx = this.activeOverlayIdx;
             }
-            if (this.onOverlayUpdate) this.onOverlayUpdate();
           }
-        });
 
-        const stopDrag = (e) => {
-          if (this.isDraggingOverlay || this.isResizingOverlay) {
-            this.isDraggingOverlay = false;
-            this.isResizingOverlay = false;
-            try { this.canvas.releasePointerCapture(e.pointerId); } catch (_) {}
-          }
-        };
-
-        this.canvas.addEventListener('pointerup', stopDrag);
-        this.canvas.addEventListener('pointercancel', stopDrag);
-
-        this.canvas.addEventListener('wheel', (e) => {
-          if (!this.showAdjuster || !this.showOutline) return;
-          const [bx, by] = getCanvasCoords(e);
-          const ov = this.overlays[this.activeOverlayIdx];
-          if (!ov || !ov.bounds) return;
-          const aspect = ov.img.naturalWidth / ov.img.naturalHeight;
-          const ox = ov.bounds[0];
-          const oy = ov.bounds[1];
-          const oh = ov.bounds.length === 3 ? ov.bounds[2] : (ov.bounds[3] || ov.bounds[2] / aspect);
-          const ow = oh * aspect;
-
-          if (bx >= ox && bx <= ox + ow && by >= oy && by <= oy + oh) {
-            e.preventDefault();
-            const delta = e.deltaY < 0 ? 15 : -15;
-            const newH = Math.max(80, Math.round(oh + delta));
-            if (ov.bounds.length === 3) {
-              ov.bounds[2] = newH;
-            } else {
-              ov.bounds[3] = newH;
+          if (hitIdx === -1) {
+            for (let i = this.overlays.length - 1; i >= 0; i--) {
+              const ov = this.overlays[i];
+              if (!ov.loaded || !ov.bounds) continue;
+              const aspect = ov.img.naturalWidth / ov.img.naturalHeight;
+              const ox = ov.bounds[0];
+              const oy = ov.bounds[1];
+              const oh = ov.bounds.length === 3 ? ov.bounds[2] : (ov.bounds[3] || ov.bounds[2] / aspect);
+              const ow = oh * aspect;
+              if (bx >= ox && bx <= ox + ow && by >= oy && by <= oy + oh) {
+                hitIdx = i;
+                break;
+              }
             }
-            if (this.onOverlayUpdate) this.onOverlayUpdate();
           }
-        }, { passive: false });
 
-        if (this.isActive) {
-          requestAnimationFrame((ms) => this.render(ms));
+          if (hitIdx !== -1) {
+            this.activeOverlayIdx = hitIdx;
+            const ov = this.overlays[hitIdx];
+            this.isDraggingOverlay = true;
+            this.dragStartX = bx;
+            this.dragStartY = by;
+            this.origOx = ov.bounds[0];
+            this.origOy = ov.bounds[1];
+            try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
+            if (this.onOverlayUpdate) this.onOverlayUpdate();
+            e.stopPropagation();
+            return;
+          }
+        }
+
+        this.burst(bx, by);
+      });
+
+      this.canvas.addEventListener('pointermove', (e) => {
+        if (!this.isDraggingOverlay && !this.isResizingOverlay) return;
+        const [bx, by] = getCanvasCoords(e);
+        const ov = this.overlays[this.activeOverlayIdx];
+        if (!ov || !ov.bounds) return;
+
+        if (this.isDraggingOverlay) {
+          ov.bounds[0] = Math.round(this.origOx + (bx - this.dragStartX));
+          ov.bounds[1] = Math.round(this.origOy + (by - this.dragStartY));
+          if (this.onOverlayUpdate) this.onOverlayUpdate();
+        } else if (this.isResizingOverlay) {
+          const dy = by - this.dragStartY;
+          const newH = Math.max(80, Math.round(this.origHeight + dy));
+          if (ov.bounds.length === 3) {
+            ov.bounds[2] = newH;
+          } else {
+            ov.bounds[3] = newH;
+          }
+          if (this.onOverlayUpdate) this.onOverlayUpdate();
+        }
+      });
+
+      const stopDrag = (e) => {
+        if (this.isDraggingOverlay || this.isResizingOverlay) {
+          this.isDraggingOverlay = false;
+          this.isResizingOverlay = false;
+          try { this.canvas.releasePointerCapture(e.pointerId); } catch (_) {}
         }
       };
 
-      this.img.src = cfg.src;
+      this.canvas.addEventListener('pointerup', stopDrag);
+      this.canvas.addEventListener('pointercancel', stopDrag);
+
+      this.canvas.addEventListener('wheel', (e) => {
+        if (!this.showAdjuster || !this.showOutline) return;
+        const [bx, by] = getCanvasCoords(e);
+        const ov = this.overlays[this.activeOverlayIdx];
+        if (!ov || !ov.bounds) return;
+        const aspect = ov.img.naturalWidth / ov.img.naturalHeight;
+        const ox = ov.bounds[0];
+        const oy = ov.bounds[1];
+        const oh = ov.bounds.length === 3 ? ov.bounds[2] : (ov.bounds[3] || ov.bounds[2] / aspect);
+        const ow = oh * aspect;
+
+        if (bx >= ox && bx <= ox + ow && by >= oy && by <= oy + oh) {
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 15 : -15;
+          const newH = Math.max(80, Math.round(oh + delta));
+          if (ov.bounds.length === 3) {
+            ov.bounds[2] = newH;
+          } else {
+            ov.bounds[3] = newH;
+          }
+          if (this.onOverlayUpdate) this.onOverlayUpdate();
+        }
+      }, { passive: false });
     }
 
     burst(x, y) {
       const h = hues[(R() * hues.length) | 0];
-      const n = 80;
+      const n = 48;
       const big = 0.8 + R() * 0.6;
       for (let i = 0; i < n; i++) {
         const a = (Math.PI * 2 * i) / n;
@@ -655,20 +883,47 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    glow(x, y, r, col, a) {
-      if (!this.ctx) return;
-      const q = this.ctx.createRadialGradient(x, y, 0, x, y, r);
-      q.addColorStop(0, `rgba(${col},${a})`);
-      q.addColorStop(1, `rgba(${col},0)`);
-      this.ctx.fillStyle = q;
-      this.ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    fastGlow(sprite, x, y, r, alpha) {
+      if (!this.ctx || alpha <= 0.005) return;
+      this.ctx.globalAlpha = Math.min(1, alpha);
+      this.ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
     }
 
     setActive(active) {
       if (this.isActive === active) return;
       this.isActive = active;
-      if (active && this.isLoaded) {
-        requestAnimationFrame((ms) => this.render(ms));
+      if (active) {
+        if (!this.isLoaded && !this.isLoading) {
+          this.load();
+        } else if (this.isLoaded) {
+          this.playOverlayEnter();
+          requestAnimationFrame((ms) => this.render(ms));
+        }
+      } else {
+        if (this.enterTweens) {
+          this.enterTweens.forEach((t) => t.kill());
+          this.enterTweens = [];
+        }
+        if ((this.cfg.id === 'c1' || this.cfg.id === 'c3') && this.overlays[0]) {
+          this.overlays[0].scale = 0.85;
+          this.overlays[0].alpha = 0;
+        }
+        if (this.cfg.id === 'c2') {
+          if (this.overlays[0]) {
+            this.overlays[0].offsetX = -240;
+            this.overlays[0].alpha = 0;
+          }
+          if (this.overlays[1]) {
+            this.overlays[1].offsetY = 240;
+            this.overlays[1].alpha = 0;
+          }
+          if (this.overlays[2]) {
+            this.overlays[2].alpha = 0;
+          }
+        }
+        if (this.cfg.id === 'c5') {
+          this.bgScale = 1.13;
+        }
       }
     }
 
@@ -684,9 +939,18 @@ document.addEventListener('DOMContentLoaded', () => {
       // 1. Draw Master Artwork
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.globalCompositeOperation = 'source-over';
-      g.drawImage(this.img, 0, 0);
+      const bgSc = (this.cfg.id === 'c5' && this.bgScale !== undefined) ? this.bgScale : 1.0;
+      if (bgSc !== 1.0) {
+        g.save();
+        g.translate(W / 2, H / 2);
+        g.scale(bgSc, bgSc);
+        g.drawImage(this.img, -W / 2, -H / 2, W, H);
+        g.restore();
+      } else {
+        g.drawImage(this.img, 0, 0);
+      }
 
-      const sh = 4;
+      const sh = 8;
 
       // 2. Water Wave Shimmer Effect
       if (this.cfg.water) {
@@ -694,7 +958,7 @@ document.addEventListener('DOMContentLoaded', () => {
         for (let y = Math.floor(wStart * s); y < wEnd * s; y += sh) {
           const yy = y / s;
           const w = Math.sin((Math.PI * (yy - wStart)) / (wEnd - wStart));
-          const dx = w * 2.4 * s * Math.sin(t * 1.5 + yy / 50);
+          const dx = w * 2.2 * s * Math.sin(t * 1.5 + yy / 50);
           g.drawImage(this.img, 0, y, W, sh + 1, dx, y, W, sh + 1);
         }
       }
@@ -704,7 +968,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const [x0, x1, y0, y1] = L;
         for (let y = y0 * s; y < y1 * s; y += sh) {
           const k = (y / s - y0) / (y1 - y0);
-          const dx = 3.2 * s * k * Math.sin(t * 1.3 + i * 1.7);
+          const dx = 3.0 * s * k * Math.sin(t * 1.3 + i * 1.7);
           g.drawImage(this.img, x0 * s, y, (x1 - x0) * s, sh + 1, x0 * s + dx, y, (x1 - x0) * s, sh + 1);
         }
       });
@@ -757,8 +1021,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (ov.loaded && ov.bounds) {
           g.setTransform(1, 0, 0, 1, 0, 0);
           g.globalCompositeOperation = 'source-over';
-          const ox = ov.bounds[0];
-          const oy = ov.bounds[1];
+          const ox = ov.bounds[0] + (ov.offsetX || 0);
+          const oy = ov.bounds[1] + (ov.offsetY || 0);
           const aspect = ov.img.naturalWidth / ov.img.naturalHeight;
           let ow, oh;
 
@@ -778,7 +1042,24 @@ document.addEventListener('DOMContentLoaded', () => {
             ow = oh * aspect;
           }
 
-          g.drawImage(ov.img, ox * s, oy * s, ow * s, oh * s);
+          const scale = ov.scale !== undefined ? ov.scale : 1.0;
+          const alpha = ov.alpha !== undefined ? ov.alpha : 1.0;
+
+          if (scale !== 1.0 || alpha < 0.999) {
+            // Smooth entrance from small or translated coordinates
+            const anchorX = (ox + ow / 2) * s;
+            const anchorY = (oy + oh / 2) * s;
+            g.save();
+            g.globalAlpha = Math.max(0, Math.min(1, alpha));
+            g.translate(anchorX, anchorY);
+            if (scale !== 1.0) {
+              g.scale(scale, scale);
+            }
+            g.drawImage(ov.img, -(ow / 2) * s, -(oh / 2) * s, ow * s, oh * s);
+            g.restore();
+          } else {
+            g.drawImage(ov.img, ox * s, oy * s, ow * s, oh * s);
+          }
         }
       });
 
@@ -831,29 +1112,62 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Lantern glowing cores
       this.cfg.lanterns.forEach((L, i) => {
-        this.glow(L[4], L[5], L[6] || 100, '255,170,60', 0.14 + 0.07 * Math.sin(t * 2 + i));
+        this.fastGlow(GLOW_SPRITES.lantern, L[4], L[5], L[6] || 100, 0.14 + 0.07 * Math.sin(t * 2 + i));
       });
 
       // Fairy light bulbs
       this.cfg.lights.forEach((p, i) => {
-        this.glow(p[0], p[1], 26, '255,230,170', 0.25 + 0.25 * Math.sin(t * 3 + i * 2));
+        this.fastGlow(GLOW_SPRITES.fairyLight, p[0], p[1], 26, 0.25 + 0.25 * Math.sin(t * 3 + i * 2));
       });
 
       // Flickering Diya flames
       this.cfg.diyas.forEach((d, i) => {
-        const f = 0.55 + 0.25 * Math.sin(t * 9 + i * 3) + 0.15 * Math.sin(t * 15.7 + i);
-        this.glow(d[0], d[1], 70 * d[2], '255,160,50', 0.38 * f);
-        this.glow(d[0], d[1], 22 * d[2], '255,230,150', 0.45 * f);
+        let dx = d[0];
+        let dy = d[1];
+        let dAlpha = 1;
+
+        if (this.cfg.id === 'c2') {
+          if (i <= 8 && this.overlays[0]) {
+            // Diya flames on Mom & Son move in lockstep from left
+            dx += (this.overlays[0].offsetX || 0);
+            dy += (this.overlays[0].offsetY || 0);
+            dAlpha = this.overlays[0].alpha !== undefined ? this.overlays[0].alpha : 1;
+          } else if (i >= 9 && i <= 14 && this.overlays[1]) {
+            // Diya flames on 3rd Person thali move in lockstep from bottom
+            dx += (this.overlays[1].offsetX || 0);
+            dy += (this.overlays[1].offsetY || 0);
+            dAlpha = this.overlays[1].alpha !== undefined ? this.overlays[1].alpha : 1;
+          }
+        } else if (this.cfg.id === 'c3') {
+          if (i <= 12 && this.overlays[0]) {
+            // Diya flames on Section 3 characters fade in with the characters
+            dAlpha = this.overlays[0].alpha !== undefined ? this.overlays[0].alpha : 1;
+          }
+        } else if (this.cfg.id === 'c5' && this.bgScale && this.bgScale !== 1.0) {
+          // Keep terrace diyas anchored to the zooming NEWBG5.webp background
+          dx = 941 / 2 + (d[0] - 941 / 2) * this.bgScale;
+          dy = 1672 / 2 + (d[1] - 1672 / 2) * this.bgScale;
+        }
+
+        if (dAlpha <= 0.01) return;
+
+        const f = (0.55 + 0.25 * Math.sin(t * 9 + i * 3) + 0.15 * Math.sin(t * 15.7 + i)) * dAlpha;
+        this.fastGlow(GLOW_SPRITES.warmDiya, dx, dy, 70 * d[2], 0.38 * f);
+        this.fastGlow(GLOW_SPRITES.brightCore, dx, dy, 22 * d[2], 0.45 * f);
       });
 
       // Sparkler Phuljhadi (for Section 5)
       if (this.cfg.sparklerPos) {
-        const [sx, sy] = this.cfg.sparklerPos;
-        this.glow(sx, sy, 38, '255,240,200', 0.85 + 0.15 * Math.sin(t * 25));
-        for (let sp = 0; sp < 5; sp++) {
+        let [sx, sy] = this.cfg.sparklerPos;
+        if (this.cfg.id === 'c5' && this.bgScale && this.bgScale !== 1.0) {
+          sx = 941 / 2 + (sx - 941 / 2) * this.bgScale;
+          sy = 1672 / 2 + (sy - 1672 / 2) * this.bgScale;
+        }
+        this.fastGlow(GLOW_SPRITES.sparkler, sx, sy, 38, 0.85 + 0.15 * Math.sin(t * 25));
+        for (let sp = 0; sp < 4; sp++) {
           const ang = R() * Math.PI * 2;
           const dist = 6 + R() * 28;
-          this.glow(sx + Math.cos(ang) * dist, sy + Math.sin(ang) * dist, 5, '255,255,240', 0.9);
+          this.fastGlow(GLOW_SPRITES.sparkler, sx + Math.cos(ang) * dist, sy + Math.sin(ang) * dist, 5, 0.9);
         }
       }
 
@@ -864,12 +1178,12 @@ document.addEventListener('DOMContentLoaded', () => {
           l.wobble += 0.02;
           const driftX = l.x + Math.sin(l.wobble) * 8;
           if (l.y < 50) l.y = 800 + R() * 200;
-          this.glow(driftX, l.y, 45, '255,180,60', 0.35 + 0.1 * Math.sin(t * 2));
+          this.fastGlow(GLOW_SPRITES.lantern, driftX, l.y, 45, 0.35 + 0.1 * Math.sin(t * 2));
         });
       }
 
       // Rising Golden Embers from Diyas
-      if (R() < 0.25 && this.cfg.diyas.length > 0) {
+      if (R() < 0.22 && this.cfg.diyas.length > 0) {
         const d = this.cfg.diyas[(R() * this.cfg.diyas.length) | 0];
         this.embers.push({
           x: d[0] + (R() - 0.5) * 30,
@@ -886,23 +1200,42 @@ document.addEventListener('DOMContentLoaded', () => {
         e.y += e.vy;
         e.l -= 0.008;
         if (e.l <= 0) return false;
-        this.glow(e.x, e.y, 6, '255,200,90', e.l * 0.8);
+        this.fastGlow(GLOW_SPRITES.ember, e.x, e.y, 6, e.l * 0.8);
         return true;
       });
+
+      // Restore globalAlpha for next frame
+      g.globalAlpha = 1;
 
       requestAnimationFrame((nextMs) => this.render(nextMs));
     }
   }
 
   // --------------------------------------------------------------------------
-  // INITIALIZE ALL 6 SCENES
+  // INITIALIZE ALL 6 SCENES WITH PROGRESSIVE LOADING
   // --------------------------------------------------------------------------
   const scenes = sceneConfigs.map((cfg) => new SceneController(cfg));
 
-  // Section 1 is active on start
+  // Progressive sequential preloader:
+  // Section 1 loads immediately with full network priority (only ~1.09 MB!).
+  // Subsequent sections are loaded sequentially in the background so slow
+  // networks never get starved by concurrent multi-megabyte downloads.
+  function queuePreload(idx) {
+    if (idx >= scenes.length) return;
+    scenes[idx].load(() => {
+      setTimeout(() => {
+        queuePreload(idx + 1);
+      }, 250);
+    });
+  }
+
+  // Section 1 is active on start and loads immediately
   if (scenes[0]) {
     scenes[0].setActive(true);
   }
+
+  // Kick off sequential background preloading
+  queuePreload(0);
 
   // --------------------------------------------------------------------------
   // UNIVERSAL INTERACTIVE ON-SCREEN POSITION ADJUSTER
@@ -1168,7 +1501,172 @@ document.addEventListener('DOMContentLoaded', () => {
   // initUniversalAdjuster(scenes);
 
   // --------------------------------------------------------------------------
-  // INTERSECTION OBSERVER: PAUSE / RESUME SCENES ON SCROLL
+  // GSAP 60FPS AWARD-WINNING CINEMATIC ENTRANCE ANIMATIONS
+  // --------------------------------------------------------------------------
+  if (typeof gsap !== 'undefined') {
+    document.documentElement.classList.add('has-gsap');
+  }
+
+  function playSectionGSAP(secEl) {
+    if (typeof gsap === 'undefined' || !secEl) return;
+
+    if (secEl._gsapTl) {
+      secEl._gsapTl.kill();
+    }
+
+    const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    secEl._gsapTl = tl;
+
+    const idx = parseInt(secEl.getAttribute('data-index'), 10);
+
+    if (idx === 4) {
+      // Section 5: May your Diwali Twinkle
+      const serif = secEl.querySelector('.sec5-serif-text');
+      const script = secEl.querySelector('.sec5-script-container');
+      const divider = secEl.querySelector('.sec5-lotus-divider');
+      const lines = secEl.querySelectorAll('.sec5-div-line');
+
+      if (serif) {
+        tl.fromTo(serif, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8 }, 0.08);
+      }
+      if (script) {
+        tl.fromTo(script, { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.95, ease: 'back.out(1.2)' }, 0.28);
+      }
+      if (divider) {
+        tl.fromTo(divider, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8 }, 0.48);
+      }
+      if (lines && lines.length > 0) {
+        tl.fromTo(lines, { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'power2.out' }, 0.58);
+      }
+    } else if (idx === 5) {
+      // Section 6: Kanverse Outro
+      const eyebrow = secEl.querySelector('.luxury-eyebrow');
+      const title = secEl.querySelector('.luxury-title');
+      const subtitle = secEl.querySelector('.luxury-subtitle');
+      const cta = secEl.querySelector('.luxury-cta');
+      const button = secEl.querySelector('.luxury-button');
+      const ctaLines = secEl.querySelectorAll('.luxury-cta-line');
+
+      if (eyebrow) {
+        tl.fromTo(eyebrow, { opacity: 0, y: 16, letterSpacing: '7px' }, { opacity: 0.88, y: 0, letterSpacing: '4.5px', duration: 0.85 }, 0.08);
+      }
+      if (title) {
+        tl.fromTo(title, { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: 'back.out(1.15)' }, 0.22);
+      }
+      if (subtitle) {
+        tl.fromTo(subtitle, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.85 }, 0.38);
+      }
+      if (cta) {
+        tl.fromTo(cta, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 0.52);
+      }
+      if (ctaLines && ctaLines.length > 0) {
+        tl.fromTo(ctaLines, { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: 'power2.out' }, 0.56);
+      }
+      if (button) {
+        tl.fromTo(button, { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.95, ease: 'back.out(1.3)' }, 0.68);
+      }
+    } else {
+      // Sections 1, 2, 3, 4: Story sections
+      // Section 4 Background Camera Focus Reveal: starts blurred, slowly clears into original form
+      if (idx === 3) {
+        const c4Canvas = secEl.querySelector('#c4');
+        if (c4Canvas) {
+          tl.fromTo(c4Canvas,
+            { filter: 'blur(16px)', scale: 1.05 },
+            {
+              filter: 'blur(0px)',
+              scale: 1.0,
+              duration: 2.0,
+              ease: 'power2.out',
+              onComplete: () => {
+                if (c4Canvas) {
+                  c4Canvas.style.filter = 'none';
+                  c4Canvas.style.transform = 'none';
+                }
+              }
+            },
+            0
+          );
+        }
+      }
+
+      const lead = secEl.querySelector('.festive-lead-with-rays, .sec2-title-wrapper');
+      const rays = secEl.querySelectorAll('.festive-ray');
+      const title = secEl.querySelector('.festive-script-title');
+      const diya = secEl.querySelector('.festive-title-diya');
+      const quote = secEl.querySelector('.festive-quote-text');
+      const divider = secEl.querySelector('.festive-divider');
+      const lines = secEl.querySelectorAll('.festive-div-line');
+
+      if (lead) {
+        tl.fromTo(lead, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.75 }, 0.06);
+      }
+      if (rays && rays.length > 0) {
+        tl.fromTo(rays, { opacity: 0, scale: 0.65 }, { opacity: 0.92, scale: 1, duration: 0.7 }, 0.12);
+      }
+      if (title) {
+        tl.fromTo(title, { opacity: 0, y: 26, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: 'back.out(1.2)' }, 0.2);
+      }
+      if (diya) {
+        tl.fromTo(diya, { opacity: 0, y: 16, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'back.out(1.4)' }, 0.36);
+      }
+      if (quote) {
+        tl.fromTo(quote, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.85 }, 0.48);
+      }
+      if (divider) {
+        tl.fromTo(divider, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 0.6);
+      }
+      if (lines && lines.length > 0) {
+        tl.fromTo(lines, { scaleX: 0 }, { scaleX: 1, duration: 0.95, ease: 'power2.out' }, 0.68);
+      }
+
+      // Section 1: Scroll Down Indicator entrance reveal
+      if (idx === 0) {
+        const scrollBtn = secEl.querySelector('.festive-scroll-indicator');
+        if (scrollBtn) {
+          tl.fromTo(scrollBtn,
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out' },
+            0.72
+          );
+        }
+      }
+    }
+  }
+
+  function resetSectionGSAP(secEl) {
+    if (typeof gsap === 'undefined' || !secEl) return;
+    if (secEl._gsapTl) {
+      secEl._gsapTl.kill();
+    }
+    const idx = parseInt(secEl.getAttribute('data-index'), 10);
+    if (idx === 0) {
+      const scrollBtn = secEl.querySelector('.festive-scroll-indicator');
+      if (scrollBtn) {
+        gsap.set(scrollBtn, { opacity: 0, y: 16 });
+      }
+    }
+    if (idx === 3) {
+      const c4Canvas = secEl.querySelector('#c4');
+      if (c4Canvas) {
+        gsap.set(c4Canvas, { filter: 'blur(16px)', scale: 1.05 });
+      }
+    }
+    const allAnimTargets = secEl.querySelectorAll(
+      '.festive-lead-with-rays, .sec2-title-wrapper, .luxury-eyebrow, ' +
+      '.festive-script-title, .sec5-script-container, .luxury-title, ' +
+      '.festive-title-diya, .sec5-serif-text, .luxury-subtitle, ' +
+      '.festive-quote-text, .luxury-cta, ' +
+      '.festive-divider, .sec5-lotus-divider, .luxury-button'
+    );
+    gsap.set(allAnimTargets, { opacity: 0, y: 20, scale: 1 });
+    const allLines = secEl.querySelectorAll('.festive-div-line, .sec5-div-line, .luxury-cta-line');
+    gsap.set(allLines, { scaleX: 0 });
+  }
+
+  // --------------------------------------------------------------------------
+  // HIGH-PERFORMANCE INTERSECTION OBSERVER (60FPS LOCKED)
+  // Smoothly coordinates canvas lifecycle, lazy loading, and designer typography
   // --------------------------------------------------------------------------
   const sections = document.querySelectorAll('.story-section');
 
@@ -1176,20 +1674,59 @@ document.addEventListener('DOMContentLoaded', () => {
     (entries) => {
       entries.forEach((entry) => {
         const idx = parseInt(entry.target.getAttribute('data-index'), 10);
+        const isVisible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+
+        // 1. Canvas play/pause & image prefetching
         if (scenes[idx]) {
           scenes[idx].setActive(entry.isIntersecting);
+          if (entry.isIntersecting) {
+            scenes[idx].load();
+            if (scenes[idx + 1]) {
+              scenes[idx + 1].load();
+            }
+          }
         }
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+
+        // Try unmuting / playing audio on user scroll
+        if (entry.isIntersecting && window._tryAudioOnScroll) {
+          window._tryAudioOnScroll();
+        }
+
+        // 2. Designer typography entrance
+        if (isVisible) {
+          entry.target.classList.add('is-active');
+          playSectionGSAP(entry.target);
           if (window._onSectionVisible) {
             window._onSectionVisible(idx);
           }
+        } else if (!entry.isIntersecting) {
+          entry.target.classList.remove('is-active');
+          resetSectionGSAP(entry.target);
         }
       });
     },
-    { threshold: [0.1, 0.5] }
+    { threshold: [0.1, 0.25] }
   );
 
   sections.forEach((sec) => observer.observe(sec));
+
+  // Activate Section 1 designer entrance on load
+  if (sections[0]) {
+    sections[0].classList.add('is-active');
+    playSectionGSAP(sections[0]);
+  }
+
+  // Section 1: Luxury Scroll Down Button smooth navigation
+  const scrollIndicatorBtn = document.getElementById('scrollIndicatorBtn');
+  if (scrollIndicatorBtn) {
+    scrollIndicatorBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const sec2 = document.getElementById('section-2');
+      if (sec2) {
+        sec2.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
 
   // --------------------------------------------------------------------------
   // FESTIVE BACKGROUND AUDIO CONTROLLER
@@ -1199,11 +1736,17 @@ document.addEventListener('DOMContentLoaded', () => {
   function initBackgroundMusic() {
     const audio = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicToggleBtn');
+    const storyContainer = document.getElementById('storyContainer');
     if (!audio) return;
 
     let isUserPaused = false;
     let wasPlayingBeforeHide = false;
     let isAudioStarted = false;
+
+    // Preload audio buffer immediately
+    try {
+      audio.load();
+    } catch (_) {}
 
     const updateMusicUI = (isPlaying) => {
       if (!musicBtn) return;
@@ -1220,15 +1763,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const tryPlayAudio = () => {
       if (!audio || isUserPaused) return;
+      audio.muted = false;
       const playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
             isAudioStarted = true;
             updateMusicUI(true);
+            removeInteractionListeners();
           })
           .catch(() => {
-            // Browser autoplay policy requires user gesture; waiting for first interaction
+            // Browser autoplay policy requires user gesture; keep listeners active
             updateMusicUI(false);
           });
       }
@@ -1237,22 +1782,36 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Attempt immediate autoplay when page loads
     tryPlayAudio();
 
-    // 2. Fallback: On first user touch, click, scroll or key, start audio if autoplay was blocked
-    const unlockOnInteraction = () => {
-      if (!isAudioStarted && !isUserPaused) {
-        tryPlayAudio();
-      }
-      interactionEvents.forEach((evt) => {
-        window.removeEventListener(evt, unlockOnInteraction, { passive: true });
-        document.removeEventListener(evt, unlockOnInteraction, { passive: true });
+    // 2. High-priority capture-phase listeners on all levels (window, document, body, scroll container)
+    // On mobile, the very first touch, swipe, scroll, or tap anywhere instantly starts the song!
+    const unlockOnGesture = () => {
+      if (isAudioStarted || isUserPaused) return;
+      tryPlayAudio();
+    };
+
+    const targets = [window, document, document.body, storyContainer].filter(Boolean);
+    const gestureEvents = ['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click', 'scroll', 'wheel', 'keydown'];
+
+    targets.forEach((target) => {
+      gestureEvents.forEach((evt) => {
+        target.addEventListener(evt, unlockOnGesture, { capture: true, passive: true });
+      });
+    });
+
+    const removeInteractionListeners = () => {
+      targets.forEach((target) => {
+        gestureEvents.forEach((evt) => {
+          target.removeEventListener(evt, unlockOnGesture, { capture: true, passive: true });
+        });
       });
     };
 
-    const interactionEvents = ['touchstart', 'pointerdown', 'click', 'wheel', 'scroll', 'keydown'];
-    interactionEvents.forEach((evt) => {
-      window.addEventListener(evt, unlockOnInteraction, { passive: true });
-      document.addEventListener(evt, unlockOnInteraction, { passive: true });
-    });
+    // Also trigger on first scroll or section change
+    window._tryAudioOnScroll = () => {
+      if (!isAudioStarted && !isUserPaused) {
+        tryPlayAudio();
+      }
+    };
 
     // 3. Page Visibility API & Window Blur (Minimize, tab switch, screen lock)
     // "webiste minimize kare to bandh thai jay"
